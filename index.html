@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Scientific calculator</title>
+    <meta content="A full scientific calculator modelled on a modern Casio ClassWiz, with 13 apps: Calculate, Statistics, Table, Equation, Inequality, Distribution, Complex, Matrix, Vector, Spreadsheet, Ratio, Math Box and Base-N. You tap keys or type, see live answers as fractions, surds or decimals, and use a function catalog, variables, constants and unit conversions. It looks like a physical calculator with a dark display and tactile keys on a bright cobalt background."
+          name="claude:search">
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap"
+          rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <h1>Scientific calculator</h1>
+    <p>Thirteen apps in one calculator. Tap the keys or type on your keyboard.</p>
+</header>
+
+<main class="wrap" id="wrap">
+    <section aria-label="Calculator" class="dev" id="dev">
+        <div class="topb">
+            <button aria-haspopup="true" class="appbtn" id="appbtn" type="button"><span class="ic"
+                                                                                        id="appIc"></span><span
+                    id="appName">Calculate</span>
+                <svg class="chev" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path d="m6 9 6 6 6-6"/>
+                </svg>
+            </button>
+            <span aria-hidden="true" class="solar"><i></i><i></i><i></i><i></i></span>
+            <button aria-label="Settings" class="gear" id="setb" type="button">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="calcApp">
+            <div class="lcd">
+                <div class="bar">
+                    <span class="on" id="iAng">DEG</span><span id="i2">2nd</span><span id="iFmt"></span><span
+                        class="sp"></span>
+                    <button class="ib" id="sd" title="Switch between exact and decimal (F)" type="button">S⇔D</button>
+                    <button aria-label="Copy result" class="ib" id="copy" type="button">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect height="12" rx="2" width="12" x="9" y="9"/>
+                            <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+                        </svg>
+                        <span id="copyT">Copy</span></button>
+                    <button aria-label="Show history" class="ib" id="hb" type="button">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                            <path d="M3 3v5h5M12 7v5l3 2"/>
+                        </svg>
+                        History
+                    </button>
+                </div>
+                <div id="ex"></div>
+                <div aria-live="polite" id="rs"></div>
+            </div>
+            <div class="tools">
+                <button class="tool" id="tFmt" type="button">Format</button>
+                <button class="tool" id="tCat" type="button">Catalog</button>
+                <button class="tool" id="tVar" type="button">Variables</button>
+                <button class="tool" id="tCalc" type="button">CALC</button>
+            </div>
+
+            <div id="keys"></div>
+        </div>
+
+        <div id="appView"></div>
+
+        <div aria-labelledby="shT" aria-modal="false" class="sheet" id="sheet" role="dialog">
+            <div class="sh"><h2 id="shT"></h2>
+                <button class="btn2" id="shX" type="button">Close</button>
+            </div>
+            <div class="sb" id="shB"></div>
+        </div>
+    </section>
+
+    <aside aria-label="History" id="hist">
+        <div class="hh"><h2>History</h2>
+            <button class="btn2" id="hc" type="button">Clear</button>
+            <button class="btn2" id="hx" type="button">Close</button>
+        </div>
+        <ul id="hl"></ul>
+    </aside>
+</main>
+
+<script src="js/engine.js"></script>
+<script src="js/apps.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
