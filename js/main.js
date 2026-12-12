@@ -57,7 +57,7 @@
     const K = [
         ['2nd', '@2nd', 0, 0, 'fn sm'], ['DEG', '@deg', 0, 0, 'fn sm'], [L, '@left', 0, 0, 'fn sm'], [Rr, '@right', 0, 0, 'fn sm'], ['x', 'x', 'y', 'y', 'fn sm'],
         ['sin', 'sin(', 'sin<sup>−1</sup>', 'asin(', 'fn'], ['cos', 'cos(', 'cos<sup>−1</sup>', 'acos(', 'fn'], ['tan', 'tan(', 'tan<sup>−1</sup>', 'atan(', 'fn'], ['ln', 'ln(', 'e<sup>x</sup>', 'e^(', 'fn'], ['log', 'log(', '10<sup>x</sup>', '10^(', 'fn'],
-        ['x<sup>2</sup>', '^2', 'x<sup>3</sup>', '^3', 'fn'], ['x<sup>y</sup>', '^', '<sup>y</sup>√x', '^(1/', 'fn'], ['√', '√(', '∛', '∛(', 'fn'], ['x<sup>−1</sup>', '^(-1)', '|x|', 'abs(', 'fn'], ['n!', '!', 'nCr', 'nCr(', 'fn'],
+        ['x<sup>2</sup>', '^2', 'x<sup>3</sup>', '^3', 'fn'], ['x<sup>y</sup>', '^', '<sup>x</sup>√▫', 'ˣ√(', 'fn'], ['√', '√(', '∛', '∛(', 'fn'], ['x<sup>−1</sup>', '^(-1)', '|x|', 'abs(', 'fn'], ['n!', '!', 'nCr', 'nCr(', 'fn'],
         ['(', '(', ',', ',', 'fn'], [')', ')', '∫', '∫(', 'fn'], ['π', 'π', 'nPr', 'nPr(', 'fn'], ['e', 'e', 'Ran#', 'Ran#', 'fn'], ['%', '%', '°', '°', 'fn'],
         ['7', '7'], ['8', '8'], ['9', '9'], ['⌫', '@back', 0, 0, 'fn'], ['AC', '@ac', 0, 0, 'clr'],
         ['4', '4'], ['5', '5'], ['6', '6'], ['×', '*', 0, 0, 'op'], ['÷', '/', 0, 0, 'op'],
@@ -85,7 +85,7 @@
     });
 
     /* ---------- expression editing ---------- */
-    const FN_ATOMS = ['asinh', 'acosh', 'atanh', 'asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh', 'sin', 'cos', 'tan', 'ln', 'log', 'abs', 'nCr', 'nPr', 'GCD', 'LCM', 'Intg', 'Int', 'RanInt', 'Rnd', 'Pol', 'Rec', 'DMS', 'd/dx', '√', '∛', '∫', 'Σ', 'Π', 'Re', 'Im', 'arg', 'Conj'].map(f => f + '(');
+    const FN_ATOMS = (['ˣ√', 'asinh', 'acosh', 'atanh', 'asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh', 'sin', 'cos', 'tan', 'ln', 'log', 'abs', 'nCr', 'nPr', 'GCD', 'LCM', 'Intg', 'Int', 'RanInt', 'Rnd', 'Pol', 'Rec', 'DMS', 'd/dx', '√', '∛', '∫', 'Σ', 'Π', 'Re', 'Im', 'arg', 'Conj'].map(f => f + '('));
     const ATOMS = FN_ATOMS.concat(['Ans', 'Ran#']).sort((a, b) => b.length - a.length);
     const atomEnd = s => ATOMS.find(a => s.endsWith(a)) || s.slice(-1);
     const atomStart = s => ATOMS.find(a => s.startsWith(a)) || s.slice(0, 1);
@@ -193,7 +193,7 @@
     function insert(t) {
         if (done) {
             done = false;
-            if (/^([+\-*/^!%,°]|ᴇ)/.test(t) && typeof lastVal === 'number') {
+            if (/^([+\-*/^!%,°]|ᴇ|ˣ√)/.test(t) && typeof lastVal === 'number') {
                 expr = 'Ans';
                 cur = 3;
             } else {
@@ -572,7 +572,7 @@
         ['Calculus', [['∫(', '∫(f(x),a,b)', 'Definite integral of f(x) from a to b'], ['d/dx(', 'd/dx(f(x),a)', 'Derivative of f(x) at x = a'], ['Σ(', 'Σ(f(x),a,b)', 'Sum of f(x) for x = a to b'], ['Π(', 'Π(f(x),a,b)', 'Product of f(x) for x = a to b']]],
         ['Numbers', [['abs(', 'abs(x)', 'Absolute value'], ['Int(', 'Int(x)', 'Integer part (towards zero)'], ['Intg(', 'Intg(x)', 'Largest integer ≤ x'], ['Rnd(', 'Rnd(x)', 'Round to the display format'], ['GCD(', 'GCD(a,b,…)', 'Greatest common divisor (HCF)'], ['LCM(', 'LCM(a,b,…)', 'Least common multiple'], ['%', '%', 'Percent (÷ 100)']]],
         ['Probability', [['!', 'x!', 'Factorial'], ['nCr(', 'nCr(n,r)', 'Combinations'], ['nPr(', 'nPr(n,r)', 'Permutations'], ['Ran#', 'Ran#', 'Random number from 0 to 0.999'], ['RanInt(', 'RanInt(a,b)', 'Random whole number from a to b']]],
-        ['Powers & logs', [['log(', 'log(a,b)', 'Logarithm of b to base a'], ['log(', 'log(x)', 'Common logarithm (base 10)'], ['ln(', 'ln(x)', 'Natural logarithm'], ['e^(', 'eˣ', 'Exponential'], ['10^(', '10ˣ', 'Power of ten'], ['√(', '√(x)', 'Square root'], ['∛(', '∛(x)', 'Cube root'], ['^(1/', 'ˣ√', 'x-th root: a^(1/x)'], ['^2', 'x²', 'Square'], ['^3', 'x³', 'Cube'], ['^(-1)', 'x⁻¹', 'Reciprocal']]],
+        ['Powers & logs', [['log(', 'log(a,b)', 'Logarithm of b to base a'], ['log(', 'log(x)', 'Common logarithm (base 10)'], ['ln(', 'ln(x)', 'Natural logarithm'], ['e^(', 'eˣ', 'Exponential'], ['10^(', '10ˣ', 'Power of ten'], ['√(', '√(x)', 'Square root'], ['∛(', '∛(x)', 'Cube root'], ['ˣ√(', 'ⁿ√x', 'n-th root: type n first, like 4ˣ√(8) for the 4th root of 8'], ['^2', 'x²', 'Square'], ['^3', 'x³', 'Cube'], ['^(-1)', 'x⁻¹', 'Reciprocal']]],
         ['Angles & trig', [['sin(', 'sin'], ['cos(', 'cos'], ['tan(', 'tan'], ['asin(', 'sin⁻¹'], ['acos(', 'cos⁻¹'], ['atan(', 'tan⁻¹'], ['sinh(', 'sinh', 'Hyperbolic sine'], ['cosh(', 'cosh', 'Hyperbolic cosine'], ['tanh(', 'tanh', 'Hyperbolic tangent'], ['asinh(', 'sinh⁻¹'], ['acosh(', 'cosh⁻¹'], ['atanh(', 'tanh⁻¹'], ['°', 'x°', 'Value is in degrees'], ['ʳ', 'xʳ', 'Value is in radians'], ['ᵍ', 'xᵍ', 'Value is in gradians'], ['DMS(', 'DMS(d,m,s)', 'Degrees, minutes, seconds to decimal'], ['Pol(', 'Pol(x,y)', 'Rectangular to polar: r and θ'], ['Rec(', 'Rec(r,θ)', 'Polar to rectangular: x and y']]],
         ['Variables', 'ABCDEFMxyz'.split('').map(v => [v, v, 'Variable ' + v + ' = ' + C.toText(C.fmt(S.vars[v], 'dec'))]).concat([['Ans', 'Ans', 'Last answer']])],
         ['Constants', CONSTS.map(c => ['(' + C.plain(c[2]) + ')', c[1], c[0] + ' · ' + C.toText(C.fmt(c[2], 'dec')) + ' ' + c[3]])],

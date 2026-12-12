@@ -59,6 +59,11 @@
                 i++;
                 continue;
             }
+            if (r.startsWith('ˣ√')) {
+                t.push({k: 'ˣ√'});
+                i += 2;
+                continue;
+            }
             if ('+-*/^!%(),∠°ʳᵍ'.includes(c)) {
                 t.push({k: c});
                 i++;
@@ -115,10 +120,9 @@
         };
         const power = () => {
             const b = postfix();
-            if (is('^')) {
-                next();
-                const x = unary();
-                return env => M.bin('^', b(env), x(env));
+            if (is('^', 'ˣ√')) {
+                const o = next().k, x = unary();
+                return env => M.bin(o, b(env), x(env));
             }
             return b;
         };
@@ -163,6 +167,7 @@
                 }
                 return M.call(t.v, args);
             }
+            if (t.k === 'ˣ√') throw E('Type the root number first, like 4 then ˣ√ then 8');
             throw E('Unexpected “' + t.k + '”');
         };
         const root = expr();
@@ -200,6 +205,17 @@
             return r;
         }
         return gamma(n + 1);
+    }
+
+    function nroot(n, x) {
+        if (n === 0) throw E('The 0th root is undefined');
+        if (x < 0) {
+            if (Number.isInteger(n) && Math.abs(n) % 2 === 1) return -Math.pow(-x, 1 / n);
+            throw E('No real even root of a negative number');
+        }
+        if (x === 0 && n < 0) throw E('Can’t divide by zero');
+        const r = Math.pow(x, 1 / n), k = Math.round(r);
+        return Math.abs(r - k) < 1e-12 * Math.max(1, Math.abs(r)) && Math.abs(Math.pow(k, n) - x) < 1e-9 * Math.max(1, Math.abs(x)) ? k : r;
     }
 
     function rpow(b, x) {
@@ -538,6 +554,8 @@
                     return a / b;
                 case '^':
                     return rpow(a, b);
+                case 'ˣ√':
+                    return nroot(a, b);
                 default:
                     throw E('Use the Complex app for ∠');
             }
@@ -646,13 +664,17 @@
                     return C.div(a, b);
                 case '^':
                     return C.tidy(C.pow(a, b));
+                case 'ˣ√':
+                    if (b.im === 0 && a.im === 0 && (b.re >= 0 || (Number.isInteger(a.re) && Math.abs(a.re) % 2 === 1))) return cx(nroot(a.re, b.re));
+                    if (a.re === 0 && a.im === 0) throw E('The 0th root is undefined');
+                    return C.tidy(C.pow(b, C.div(cx(1), a)));
                 case '∠': {
                     const r = realOf(a, '∠'), t = toR(realOf(b, '∠'));
                     return C.tidy(cx(r * Math.cos(t), r * Math.sin(t)));
                 }
             }
         },
-        neg: a => cx(-needC(a).re, -a.im),
+        neg: a => cx(-needC(a).re || 0, a.im === 0 ? 0 : -a.im),
         post: (o, a) => cx(R.post(o, realOf(a, o))),
         call: (f, A) => {
             if (['∫', 'd/dx', 'Σ', 'Π', 'Pol', 'Rec'].includes(f)) throw E(f + ' works in the Calculate app');
@@ -829,7 +851,7 @@
                     return {mat: out};
                 }
                 default:
-                    throw E('∠ works in the Complex app');
+                    throw E(o === 'ˣ√' ? 'Roots need plain numbers' : '∠ works in the Complex app');
             }
         },
         neg: a => mapV(a, v => -v),
@@ -1252,7 +1274,7 @@
     }
 
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const pretty = s => esc(s).replace(/\*/g, '×').replace(/\//g, '÷').replace(/(^|[^ᴇ])-/g, (m, a) => a + '−').replace(/(^|[^ᴇ])-/g, (m, a) => a + '−').replace(/d÷dx/g, 'd/dx').replace(/\b(Ans|MatAns|VctAns|Mat[A-D]|Vct[A-D])\b/g, '<span class="an">$1</span>');
+    const pretty = s => esc(s).replace(/\*/g, '×').replace(/\//g, '÷').replace(/(^|[^ᴇ])-/g, (m, a) => a + '−').replace(/(^|[^ᴇ])-/g, (m, a) => a + '−').replace(/d÷dx/g, 'd/dx').replace(/(\d+(?:\.\d+)?|\))?ˣ√/g, (m, n) => (n && n !== ')' ? '<sup class="ri">' + n + '</sup>√' : (n || '') + '<sup class="ri">x</sup>√')).replace(/\b(Ans|MatAns|VctAns|Mat[A-D]|Vct[A-D])\b/g, '<span class="an">$1</span>');
     const plain = v => String(parseFloat(v.toPrecision(12))).replace(/e\+?/, 'ᴇ');
 
     window.Calc = {

@@ -52,6 +52,13 @@ calculator still works and uses your system fonts.
 
 Other functions (∫, d/dx, Σ, Pol, GCD, constants, unit conversions…) are in the Catalog.
 
+## Roots
+
+- Square root: `√` then the number, e.g. `√ 8`. `3√8` means 3 × √8 = 6√2.
+- Cube root: `2nd` then `√` (∛), then the number.
+- Any root: type the root number, press `2nd` then `xʸ` (ˣ√), then the number.
+  `4` `ˣ√` `8` is the 4th root of 8 and shows as ⁴√(8).
+
 ## Saved data
 
 Settings, variables, history and app data are saved in the browser's local storage.
